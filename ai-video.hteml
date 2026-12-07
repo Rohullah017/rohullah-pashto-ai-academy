@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ps" dir="rtl">
+<head><link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI ویډیو کورس | Rohullah Pashto AI Academy</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head><body><header>
+    <h1>🎬 د AI ویډیو جوړول</h1>
+    <p>له صفره تر مهارته</p>
+</header><section class="courses"><h2>زموږ د AI ویډیو درسونه</h2>
+
+<div class="card">
+
+    <h3>۱. AI ویډیو څه شی دی؟</h3>
+
+    <p>
+        AI ویډیو هغه ویډیو ده چې د مصنوعي
+        ځیرکتیا په وسیله جوړېږي.
+        موږ کولی شو له متن او عکس څخه ویډیو جوړه کړو.
+    </p>
+
+    <h3>۲. د AI ویډیو وسایل</h3>
+
+    <p>
+        ۱. Kling AI<br>
+        ۲. Runway AI<br>
+        ۳. Pika AI<br>
+        ۴. CapCut
+    </p>
+
+    <h3>۳. عملي تمرین</h3>
+
+    <p>
+        یو عکس انتخاب کړئ او د AI ویډیو
+        وسیلې په مرسته یې په لنډه ویډیو بدل کړئ.
+    </p>
+
+    <h3>۴. د ویډیو ایډیټ</h3>
+
+    <p>
+        په CapCut کې خپلې ویډیو ته غږ،
+        لیکنې او ښکلي افېکټونه ورزیات کړئ.
+    </p>
+
+</div>
+
+<br>
+
+<a href="index.html">
+    <button>اصلي پاڼې ته ستنېدل</button>
+</a>
+
+</section></body>
+</html>
