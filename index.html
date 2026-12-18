@@ -2,263 +2,693 @@
 <html lang="ps" dir="rtl">
 
 <head>
-  <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Rohullah Pashto AI Academy</title>
+
+  <meta name="description"
+    content="Rohullah Pashto AI Academy - له صفره تر مهارته د مصنوعي ځیرکتیا زده کړه په پښتو ژبه.">
 
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: Arial, sans-serif;
-      background: #07182e;
-      color: white;
-      line-height: 1.9;
+      background: #071525;
+      color: #ffffff;
+      line-height: 1.8;
     }
 
     header {
-      background: #102b4e;
-      padding: 25px 10px;
-      text-align: center;
-      border-bottom: 2px solid #00d9ff;
+      background: #0c2038;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #00d4c0;
     }
 
-    header h1 {
-      color: #00d9ff;
-      font-size: 25px;
+    .logo {
+      color: #00e5d0;
+      font-size: 21px;
+      font-weight: bold;
     }
 
     nav {
-      background: #061326;
-      padding: 15px 5px;
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     nav a {
       color: white;
       text-decoration: none;
-      margin: 8px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #00e5d0;
     }
 
     .hero {
       text-align: center;
-      padding: 55px 15px;
-      background: linear-gradient(135deg, #123e68, #07182e);
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #0c2038, #063b54);
     }
 
     .teacher {
-      width: 190px;
-      height: 190px;
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid #00d9ff;
-      margin: 20px auto;
+      border: 4px solid #00e5d0;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      color: #00e5d0;
+      font-size: 30px;
+      margin-bottom: 10px;
     }
 
     .hero h2 {
-      color: #00e5ff;
-      font-size: 27px;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #d6e6f2;
     }
 
     .btn {
       display: inline-block;
-      background: #00d9ff;
-      color: #07182e;
-      padding: 10px 25px;
+      background: #00d4c0;
+      color: #071525;
+      padding: 11px 25px;
       border-radius: 8px;
       text-decoration: none;
-      margin-top: 20px;
+      font-weight: bold;
+      margin-top: 22px;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+    }
+
+    section {
+      padding: 55px 7%;
+      text-align: center;
+    }
+
+    .section-title {
+      color: #00e5d0;
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      color: #c5d5e2;
+      margin-bottom: 30px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .course-card {
+      background: #102941;
+      border: 1px solid #174d62;
+      border-radius: 12px;
+      padding: 25px 18px;
+      transition: 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: #00e5d0;
+    }
+
+    .course-card .icon {
+      font-size: 38px;
+    }
+
+    .course-card h3 {
+      color: #00e5d0;
+      margin: 10px 0;
+    }
+
+    .course-card p {
+      color: #c5d5e2;
+      font-size: 14px;
+    }
+
+    .course-card a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #00e5d0;
+      text-decoration: none;
       font-weight: bold;
     }
 
-    .section {
-      padding: 40px 15px;
-      text-align: center;
+    /* Lesson Library */
+
+    .library {
+      background: #081b2e;
     }
 
-    .section h2 {
-      color: #00d9ff;
+    .library-search {
+      width: 100%;
+      max-width: 550px;
+      padding: 15px;
+      margin: 10px auto 25px;
+      display: block;
+      border: 2px solid #00d4c0;
+      border-radius: 9px;
+      background: #102941;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .library-search::placeholder {
+      color: #b8c8d5;
+    }
+
+    .lesson-count {
+      color: #00e5d0;
       margin-bottom: 25px;
+      font-weight: bold;
+      font-size: 17px;
     }
 
-    .card {
-      background: #102b4e;
-      max-width: 420px;
-      margin: 15px auto;
-      padding: 22px;
-      border-radius: 12px;
-      border: 1px solid #14517a;
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: right;
     }
 
-    .card h3 {
-      color: #00d9ff;
+    .lesson-card {
+      background: #102941;
+      border: 1px solid #174d62;
+      border-radius: 10px;
+      padding: 18px;
+      transition: 0.3s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      border-color: #00e5d0;
+    }
+
+    .lesson-number {
+      color: #00e5d0;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .lesson-card h3 {
+      color: white;
+      font-size: 16px;
+      margin: 7px 0;
+    }
+
+    .lesson-card p {
+      color: #c5d5e2;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-card a {
+      color: #00e5d0;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .no-results {
+      color: #ffcc80;
+      padding: 25px;
+      display: none;
     }
 
     .about {
-      background: #0b223d;
+      background: #0c2038;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: auto;
+      color: #d6e6f2;
+    }
+
+    .contact-box {
+      max-width: 500px;
+      margin: auto;
+      background: #102941;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #28516a;
+      border-radius: 7px;
+      background: #071525;
+      color: white;
+      font-size: 15px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 13px;
+      background: #00d4c0;
+      color: #071525;
+      border: none;
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
     }
 
     footer {
-      background: #061326;
+      background: #030d18;
       text-align: center;
-      padding: 25px;
-      color: #aaa;
+      padding: 22px 10px;
+      color: #b8c8d5;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: #00e5d0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero h2 {
+        font-size: 18px;
+      }
+
+      section {
+        padding: 40px 18px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- Header -->
+
   <header>
-    <h1>Rohullah Pashto AI Academy</h1>
-    <p>له صفره تر مهارته</p>
+    <div class="logo">Rohullah Pashto AI Academy</div>
+
+    <nav>
+      <a href="#home">کور</a>
+      <a href="#courses">کورسونه</a>
+      <a href="#library">د درسونو کتابتون</a>
+      <a href="#about">زموږ په اړه</a>
+      <a href="#contact">نوم‌لیکنه</a>
+    </nav>
   </header>
 
-  <nav>
-    <a href="#home">کور</a>
-    <a href="#courses">زده کړې</a>
-    <a href="#about">زموږ په اړه</a>
-    <a href="#contact">اړیکه</a>
-  </nav>
-  <div class="teacher-box">
+  <!-- Home -->
+
+  <section class="hero" id="home">
 
     <img src="images/teacher.png" alt="Rohullah Safi" class="teacher">
-    <h2 class="teacher-name">Rohullah Safi</h2>
 
-    <p class="teacher-title">
-      د مصنوعي ځیرکتیا ښوونکی (AI Teacher)
+    <h1>Rohullah Pashto AI Academy</h1>
+
+    <h2>له صفره تر مهارته</h2>
+
+    <p>
+      د مصنوعي ځیرکتیا نړۍ ته ښه راغلاست!
+      دلته به تاسو مصنوعي ځیرکتیا، ChatGPT،
+      AI عکسونه، AI ویډیوګانې او آنلاین مهارتونه
+      په ساده پښتو ژبه زده کړئ.
     </p>
-  </div>
-  onerror="this.alt='د ښوونکي عکس نه موندل کېږي'; this.style.background='#fef4f4';">
 
-  <h2>د مصنوعي ځیرکتیا نړۍ ته ښه راغلاست!</h2>
-
-  <p>په پښتو ژبه له صفره تر مسلکي مهارته زده کړه وکړئ.</p>
-
-  <a href="#courses" class="btn">زده کړه پیل کړئ</a>
+    <a href="#courses" class="btn">زده کړه پیل کړه</a>
 
   </section>
 
-  <section class="section" id="courses">
+  <!-- Courses -->
 
-    <h2>زموږ تعلیمي کورسونه</h2>
-    <div class="cards-container">
+  <section id="courses">
 
-      <div class="card">
-        <h3>🤖 د AI بنسټونه</h3>
-        <p>مصنوعي ځیرکتیا له صفره زده کړئ.</p>
+    <h2 class="section-title">زموږ تعلیمي کورسونه</h2>
+
+    <p class="section-description">
+      له بنسټیزو زده‌کړو څخه تر مسلکي مهارتونو پورې.
+    </p>
+
+    <div class="courses">
+
+      <div class="course-card">
+        <div class="icon">🤖</div>
+        <h3>د AI بنسټونه</h3>
+        <p>مصنوعي ځیرکتیا څه ده؟ څنګه کار کوي او څنګه ترې ګټه واخلو؟</p>
+        <a href="AI%20based.html">کورس وګوره ←</a>
       </div>
-      <div class="cards-container">
-        <div class="card">
-          <h3>💻 ChatGPT زده کړه</h3>
-          <p>د ChatGPT مسلکي استعمال زده کړئ.</p>
-          <div="card">
-            <h3>
-              <a<a href="ai-video.html" class="course-link">
-                درسونه وګورئ
-                </a>
-                </a>
-                <div class="cards-container">
-                  <div class="card">
-                    <h3>🎨 د AI عکس جوړول</h3>
-                    <p>په مصنوعي ځیرکتیا انځورونه جوړ کړئ.</p>
-                  </div>
 
-                  <div class="card">
-                    <h3>💻 آنلاین کاروبار</h3>
-                    <p>د انټرنېټ له لارې د کار مهارتونه زده کړئ.</p>
-                  </div>
+      <div class="course-card">
+        <div class="icon">💬</div>
+        <h3>ChatGPT زده کړه</h3>
+        <p>د ChatGPT مسلکي استعمال، پرامپټ لیکل او د پوښتنو جوړول.</p>
+        <a href="ChatGPT.html">کورس وګوره ←</a>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">🎬</div>
+        <h3>AI ویډیو جوړول</h3>
+        <p>د مصنوعي ځیرکتیا په وسیله تعلیمي او مسلکي ویډیوګانې جوړول.</p>
+        <a href="AI%20Video.html">کورس وګوره ←</a>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">🎨</div>
+        <h3>AI عکس جوړول</h3>
+        <p>د متن او پرامپټ په مرسته ښکلي او مسلکي عکسونه جوړول.</p>
+        <a href="#contact">د زده‌کړې لپاره نوم‌لیکنه</a>
+      </div>
+
+      <div class="course-card">
+        <div class="icon">💼</div>
+        <h3>آنلاین کاروبار</h3>
+        <p>د AI په مرسته آنلاین مهارتونه، فریلانس او د عاید لارې زده کول.</p>
+        <a href="#contact">د زده‌کړې لپاره نوم‌لیکنه</a>
+      </div>
+
+    </div>
 
   </section>
 
-  <section class="section about" id="about">
+  <!-- Lesson Library -->
 
-    <h2>زموږ په اړه</h2>
+  <section class="library" id="library">
+
+    <h2 class="section-title">📚 د AI درسونو کتابتون</h2>
+
+    <p class="section-description">
+      دلته د مصنوعي ځیرکتیا ۴۵ تعلیمي درسونه په ترتیب سره موندلی شئ.
+      خپل د خوښې درس ولټوئ او زده‌کړه پیل کړئ.
+    </p>
+
+    <input
+      type="search"
+      id="lessonSearch"
+      class="library-search"
+      placeholder="🔍 د درس نوم دلته ولیکئ..."
+      oninput="searchLessons()"
+    >
+
+    <div class="lesson-count" id="lessonCount">
+      د درسونو شمېر: ۴۵
+    </div>
+
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <p class="no-results" id="noResults">
+      ستا د لټون لپاره کوم درس پیدا نه شو.
+    </p>
+
+  </section>
+
+  <!-- About -->
+
+  <section class="about" id="about">
+
+    <h2 class="section-title">زموږ په اړه</h2>
 
     <p>
       Rohullah Pashto AI Academy یوه تعلیمي اکاډمي ده
-      چې پښتو ژبو خلکو ته د مصنوعي ځیرکتیا زده کړه ورکوي.
+      چې د پښتو ژبې ویونکو لپاره د مصنوعي ځیرکتیا
+      زده‌کړه اسانه کوي.
+
+      زموږ موخه دا ده چې هر څوک، حتی هغه کسان چې
+      له صفر څخه پیل کوي، وکولای شي د AI مهارتونه
+      زده کړي او په خپل ژوند، کار او زده‌کړه کې
+      ترې ګټه واخلي.
     </p>
 
-    <p>زموږ شعار: له صفره تر مهارته</p>
+    <br>
+
+    <h3 style="color:#00e5d0;">زموږ شعار</h3>
+
+    <p>
+      From Zero to Skill – له صفره تر مهارته
+    </p>
 
   </section>
 
-  <section class="section" id="contact">
+  <!-- Contact and Registration -->
 
-    <h2>له موږ سره اړیکه</h2>
+  <section id="contact">
 
-    <p>ښوونکی: Rohullah Safi</p>
+    <h2 class="section-title">د زده‌کوونکو نوم‌لیکنه</h2>
 
-    <p>Rohullah Pashto AI Academy</p>
+    <p class="section-description">
+      د زده‌کړې د پیل لپاره لاندې فورمه ډکه کړئ.
+    </p>
 
-  </section>
+    <div class="contact-box">
 
-  <footer>
-    <p>© 2026 Rohullah Pashto AI Academy</p>
-    <p>From Zero to Skill</p>
-  </footer>
-  <div class="card-container">
+      <form action="https://formsubmit.co/rohullahsafi017@gmail.com" method="POST">
 
-    <div class="card">
-      <h3>🤖 د AI بنسټونه</h3>
-      <p>مصنوعي ځیرکتیا له صفره زده کړئ.</p>
-      <button>درسونه وګورئ</button>
-    </div>
+        <input type="hidden" name="_subject" value="د اکاډمۍ نوې نوم‌لیکنه">
 
-    <div class="card">
-      <h3>💻 ChatGPT زده کړه</h3>
-      <p>د ChatGPT مسلکي استعمال زده کړئ.</p>
-      <button>درسونه وګورئ</button>
-    </div>
+        <input type="hidden" name="_captcha" value="false">
 
-    <div class="card">
-      <h3>🎬 د AI ویډیو جوړول</h3>
-      <p>د مصنوعي ځیرکتیا په وسیله ویډیوګانې جوړې کړئ.</p>
-      <button>درسونه وګورئ</button>
-    </div>
-    <section class="registration">
+        <input type="text" name="name" placeholder="ستاسو بشپړ نوم" required>
 
-      <h2>د زده‌کوونکو نوم‌لیکنه</h2>
+        <input type="tel" name="phone" placeholder="ستاسو د موبایل شمېره" required>
 
-      <p>زموږ په پښتو AI اکاډمۍ کې زده‌کړې پیل کړئ.</p>
+        <textarea name="message" rows="4" placeholder="کوم کورس زده کول غواړئ؟"></textarea>
 
-      <input type="tel" name="Phone Number" placeholder="د موبایل شمېره" required <form
-        action="https://formsubmit.co/rohullahsafi017@gmail.com" method="POST">
+        <button type="submit">
+          نوم‌لیکنه واستوئ
+        </button>
 
-      <input type="text" name="Student Name" placeholder="ستاسو بشپړ نوم" required>
-
-      <input type="tel" name="Phone
-option>
-          <input
-    type=" email" name="Email" placeholder="ستاسو ایمیل ادرس">
-
-      <select name="Course" required>
-        <option value="">خپل کورس انتخاب کړئ</option>
-        <option>AI بنسټونه</option>
-        <option>ChatGPT زده کړه</option>
-        <option>AI ویډیو جوړول</option>
-        <option>AI انځور جوړول</option>
-        <opselecttion>آنلاین کاروبار</option>
-      </select>
-
-
-      <button type=" submit">نوم‌لیکنه وکړئ</button>
       </form>
 
-      </>
+    </div>
 
-  </div>
-  <nav>
-    <a href="ai-basics.html">درسونه وګورئ</a>
-    <a href="ai-video.html">درسونه وګورئ</a>
-    <a href="chatgpt.html">درسونه وګورئ</a>
-  </nav>
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p>
+      © 2026
+      <span>Rohullah Pashto AI Academy</span>
+    </p>
+
+    <p>From Zero to Skill – له صفره تر مهارته</p>
+
+    <p>ټول حقوق خوندي دي.</p>
+
+  </footer>
+
+  <!-- Lesson Library JavaScript -->
+
+  <script>
+
+    const lessons = [
+
+      { number: 1, title: "AI Basics", pashto: "د مصنوعي ځیرکتیا بنسټونه", file: "AI based.html" },
+
+      { number: 2, title: "AI Types", pashto: "د مصنوعي ځیرکتیا ډولونه", file: "AI Types.html" },
+
+      { number: 3, title: "AI Applications", pashto: "د مصنوعي ځیرکتیا استعمالونه", file: "AI Applications.html" },
+
+      { number: 4, title: "AI Tools", pashto: "د مصنوعي ځیرکتیا وسیلې", file: "AI Tools.html" },
+
+      { number: 5, title: "Prompt Engineering", pashto: "د پرامپټ لیکلو هنر", file: "Prompt Engineering.html" },
+
+      { number: 6, title: "AI Image Generation", pashto: "د AI په مرسته د عکس جوړول", file: "AI Image Generation.html" },
+
+      { number: 7, title: "AI Video Generation", pashto: "د AI په مرسته د ویډیو جوړول", file: "AI Video Generation.html" },
+
+      { number: 8, title: "AI Audio Generation", pashto: "د AI په مرسته د غږ جوړول", file: "AI Audio Generation.html" },
+
+      { number: 9, title: "AI Text Generation", pashto: "د AI په مرسته د متن جوړول", file: "AI Text Generation.html" },
+
+      { number: 10, title: "AI Translation", pashto: "د مصنوعي ځیرکتیا ژباړه", file: "AI Translation.html" },
+
+      { number: 11, title: "AI Chatbot Development", pashto: "د AI چټ‌باټ جوړول", file: "AI Chatbot Development.html" },
+
+      { number: 12, title: "AI Automation", pashto: "د مصنوعي ځیرکتیا اتومات سیستمونه", file: "AI Automation.html" },
+
+      { number: 13, title: "AI Agents", pashto: "د مصنوعي ځیرکتیا هوښیار استازي", file: "AI Agents.html" },
+
+      { number: 14, title: "AI Robotics", pashto: "مصنوعي ځیرکتیا او روبوټونه", file: "AI Robotics.html" },
+
+      { number: 15, title: "Machine Learning", pashto: "ماشیني زده‌کړه", file: "Machine Learning.html" },
+
+      { number: 16, title: "Deep Learning", pashto: "ژوره زده‌کړه", file: "Deep Learning.html" },
+
+      { number: 17, title: "Neural Networks", pashto: "عصبي شبکې", file: "Neural Networks.html" },
+
+      { number: 18, title: "Natural Language Processing", pashto: "د طبیعي ژبې پروسس", file: "Natural Language Processing.html" },
+
+      { number: 19, title: "Computer Vision", pashto: "د کمپیوټر لید", file: "Computer Vision.html" },
+
+      { number: 20, title: "Generative AI", pashto: "تولیدوونکې مصنوعي ځیرکتیا", file: "Generative AI.html" },
+
+      { number: 21, title: "Large Language Models", pashto: "د ژبې لوی ماډلونه", file: "Large Language Models.html" },
+
+      { number: 22, title: "AI Ethics", pashto: "د مصنوعي ځیرکتیا اخلاق", file: "AI Ethics.html" },
+
+      { number: 23, title: "AI Safety", pashto: "د مصنوعي ځیرکتیا خوندیتوب", file: "AI Safety.html" },
+
+      { number: 24, title: "AI in Education", pashto: "په زده‌کړه کې مصنوعي ځیرکتیا", file: "AI in Education.html" },
+
+      { number: 25, title: "AI in Healthcare", pashto: "په روغتیا کې مصنوعي ځیرکتیا", file: "AI in Healthcare.html" },
+
+      { number: 26, title: "AI in Agriculture", pashto: "په کرنه کې مصنوعي ځیرکتیا", file: "AI in Agriculture.html" },
+
+      { number: 27, title: "AI in Business", pashto: "په کاروبار کې مصنوعي ځیرکتیا", file: "AI in Business.html" },
+
+      { number: 28, title: "AI in Finance", pashto: "په مالي چارو کې مصنوعي ځیرکتیا", file: "AI in Finance.html" },
+
+      { number: 29, title: "AI in Cybersecurity", pashto: "په سایبري امنیت کې مصنوعي ځیرکتیا", file: "AI in Cybersecurity.html" },
+
+      { number: 30, title: "AI in Transportation", pashto: "په ترانسپورټ کې مصنوعي ځیرکتیا", file: "AI in Transportation.html" },
+
+      { number: 31, title: "AI in Communication", pashto: "په اړیکو کې مصنوعي ځیرکتیا", file: "AI in Communication.html" },
+
+      { number: 32, title: "AI in Science", pashto: "په ساینس کې مصنوعي ځیرکتیا", file: "AI in Science.html" },
+
+      { number: 33, title: "AI in Environment", pashto: "په چاپېریال کې مصنوعي ځیرکتیا", file: "AI in Environment.html" },
+
+      { number: 34, title: "AI in Energy", pashto: "په انرژۍ کې مصنوعي ځیرکتیا", file: "AI in Energy.html" },
+
+      { number: 35, title: "AI in Space", pashto: "په فضا کې مصنوعي ځیرکتیا", file: "AI in Space.html" },
+
+      { number: 36, title: "AI in Weather Forecasting", pashto: "د هوا د حالاتو وړاندوینه", file: "AI in Weather Forecasting.html" },
+
+      { number: 37, title: "AI in Ocean Exploration", pashto: "د سمندرونو په څېړنه کې AI", file: "AI in Ocean Exploration.html" },
+
+      { number: 38, title: "AI in Disaster Management", pashto: "د طبیعي پېښو مدیریت", file: "AI in Disaster Management.html" },
+
+      { number: 39, title: "AI in Healthcare Technology", pashto: "په روغتیايي ټکنالوژۍ کې AI", file: "AI in Healthcare Technology.html" },
+
+      { number: 40, title: "AI in Sports", pashto: "په سپورټ کې مصنوعي ځیرکتیا", file: "AI in Sports.html" },
+
+      { number: 41, title: "AI in Smart Cities", pashto: "په هوښیار ښارونو کې AI", file: "AI in Smart Cities.html" },
+
+      { number: 42, title: "AI in Tourism", pashto: "په ګرځندوی کې مصنوعي ځیرکتیا", file: "AI in Tourism.html" },
+
+      { number: 43, title: "AI in Banking", pashto: "په بانکدارۍ کې مصنوعي ځیرکتیا", file: "AI in Banking.html" },
+
+      { number: 44, title: "AI in Manufacturing", pashto: "په تولیدي صنعت کې مصنوعي ځیرکتیا", file: "AI in Manufacturing.html" },
+
+      { number: 45, title: "AI in Retail", pashto: "په پرچون سوداګرۍ کې مصنوعي ځیرکتیا", file: "AI in Retail.html" }
+
+    ];
+
+    const lessonGrid = document.getElementById("lessonGrid");
+    const lessonCount = document.getElementById("lessonCount");
+    const noResults = document.getElementById("noResults");
+
+    function displayLessons(list) {
+
+      lessonGrid.innerHTML = "";
+
+      lessonCount.textContent =
+        "د موندل شوو درسونو شمېر: " + list.length;
+
+      if (list.length === 0) {
+        noResults.style.display = "block";
+        return;
+      }
+
+      noResults.style.display = "none";
+
+      list.forEach(function(lesson) {
+
+        const card = document.createElement("div");
+
+        card.className = "lesson-card";
+
+        const number = document.createElement("span");
+        number.className = "lesson-number";
+        number.textContent = "درس نمبر: " + lesson.number;
+
+        const title = document.createElement("h3");
+        title.textContent = lesson.title;
+
+        const description = document.createElement("p");
+        description.textContent = lesson.pashto;
+
+        const link = document.createElement("a");
+        link.href = encodeURI(lesson.file);
+        link.textContent = "درس پرانیزه ←";
+
+        card.appendChild(number);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(link);
+
+        lessonGrid.appendChild(card);
+
+      });
+
+    }
+
+    function searchLessons() {
+
+      const searchValue =
+        document.getElementById("lessonSearch").value.toLowerCase().trim();
+
+      const filteredLessons = lessons.filter(function(lesson) {
+
+        return (
+          lesson.title.toLowerCase().includes(searchValue) ||
+          lesson.pashto.toLowerCase().includes(searchValue) ||
+          String(lesson.number).includes(searchValue)
+        );
+
+      });
+
+      displayLessons(filteredLessons);
+
+    }
+
+    displayLessons(lessons);
+
+  </script>
+
 </body>
-
 </html>
